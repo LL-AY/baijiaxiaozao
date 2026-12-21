@@ -1,0 +1,13 @@
+{
+  "name": "baijia-xiaozao-server",
+  "version": "2.0.0",
+  "private": true,
+  "description": "百家小灶服务端：Node + SQLite（sql.js），账号、菜谱、打卡、社区、消息、月报",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "sql.js": "^1.11.0"
+  }
+}

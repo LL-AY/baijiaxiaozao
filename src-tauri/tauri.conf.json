@@ -1,0 +1,35 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "百家小灶",
+  "version": "1.0.0",
+  "identifier": "com.baijia.xiaozao",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:8765",
+    "beforeDevCommand": "",
+    "beforeBuildCommand": ""
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "百家小灶 · 一锅一灶，百家百味",
+        "width": 1280,
+        "height": 820,
+        "minWidth": 1024,
+        "minHeight": 700,
+        "resizable": true,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["msi", "nsis"],
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/icon.ico"],
+    "shortDescription": "百家小灶",
+    "longDescription": "普通人怎么做饭、怎么翻车、怎么改进。百家小灶桌面端。"
+  }
+}
