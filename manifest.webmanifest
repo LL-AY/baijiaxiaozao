@@ -1,0 +1,24 @@
+{
+  "name": "百家小灶 · 一锅一灶，百家百味",
+  "short_name": "百家小灶",
+  "description": "每天给你一条做饭建议，拍食材识别属性与禁忌，做完打卡进我的灶台，月底生成饮食与体质报告。",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#faf4ea",
+  "theme_color": "#e2582b",
+  "categories": ["food", "lifestyle", "education"],
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "拍食材", "url": "./recognize.html", "description": "拍一下，看属性和三种做法" },
+    { "name": "我的灶台", "url": "./index.html", "description": "今天的建议和打卡" },
+    { "name": "月度报告", "url": "./report.html", "description": "这个月吃了什么" },
+    { "name": "智能配菜", "url": "./peicai.html", "description": "用手边食材配一道菜" }
+  ]
+}

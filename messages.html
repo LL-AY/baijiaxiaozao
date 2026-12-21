@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>消息 · 百家小灶</title>
+<meta name="description" content="百家小灶消息：谁点赞、谁收藏、谁评论、谁照着你的做法做了一次。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#e2582b">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="app/shell.css">
+<link rel="stylesheet" href="app/pages.css">
+</head>
+<body data-shell="messages">
+
+<main class="bj-main" id="msgRoot">
+  <div class="bj-page-head">
+    <span class="bj-eyebrow">消息</span>
+    <h1 style="margin-top:8px">谁在动你的灶台</h1>
+    <p>点赞、收藏、评论，还有别人照着你的做法做完之后回来的那一声。</p>
+  </div>
+
+  <div class="msg-tabs" id="msgTabs">
+    <button type="button" class="on" data-tab="all">全部</button>
+    <button type="button" data-tab="unread">未读</button>
+    <button type="button" data-tab="interact">赞与收藏</button>
+    <button type="button" data-tab="comment">评论</button>
+    <button type="button" data-tab="cook">照着做</button>
+  </div>
+
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px">
+    <span class="msg-count" id="msgCount"></span>
+    <button type="button" class="bj-btn bj-btn-ghost bj-btn-sm" id="msgReadAll">全部标为已读</button>
+  </div>
+
+  <div id="msgList" aria-live="polite">
+    <div class="ui-loading"><span class="ui-spinner"></span><p>正在收消息…</p></div>
+  </div>
+</main>
+
+<script src="app/ui.js"></script>
+<script src="app/api.js"></script>
+<script src="app/auth.js"></script>
+<script src="app/localdb.js"></script>
+<script src="app/repo.js"></script>
+<script src="app/shell.js"></script>
+<script src="app/tour.js"></script>
+<script src="app/messages.js"></script>
+</body>
+</html>

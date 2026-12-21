@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>浏览历史 · 百家小灶</title>
+<meta name="description" content="百家小灶浏览历史：看过的教程、点过的赞、收藏和照着做，都在这里，忘了也能找回来。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#e2582b">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="app/shell.css">
+<link rel="stylesheet" href="app/pages.css">
+</head>
+<body data-shell="profile">
+
+<main class="bj-main" id="hisRoot">
+  <div class="bj-page-head">
+    <span class="bj-eyebrow">浏览历史</span>
+    <h1 style="margin-top:8px">看过的、赞过的，都在这儿</h1>
+    <p>忘了收藏也没关系：看过的教程、点过的赞和收藏、照着做过的菜，都能找回来。</p>
+  </div>
+
+  <div class="msg-tabs" id="hisTabs">
+    <button type="button" class="on" data-tab="all">全部</button>
+    <button type="button" data-tab="view">看过</button>
+    <button type="button" data-tab="like">赞过</button>
+    <button type="button" data-tab="fav">收藏</button>
+    <button type="button" data-tab="cook">照着做</button>
+    <button type="button" data-tab="checkin">打卡</button>
+  </div>
+
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px">
+    <span class="msg-count" id="hisCount"></span>
+    <button type="button" class="bj-btn bj-btn-ghost bj-btn-sm" id="hisClear">清空浏览记录</button>
+  </div>
+
+  <div id="hisList" aria-live="polite">
+    <div class="ui-loading"><span class="ui-spinner"></span><p>正在翻你的足迹…</p></div>
+  </div>
+</main>
+
+<script src="app/ui.js"></script>
+<script src="app/api.js"></script>
+<script src="app/auth.js"></script>
+<script src="app/localdb.js"></script>
+<script src="app/repo.js"></script>
+<script src="app/shell.js"></script>
+<script src="app/tour.js"></script>
+<script src="app/history.js"></script>
+</body>
+</html>

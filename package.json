@@ -1,0 +1,25 @@
+{
+  "name": "baijia-xiaozao",
+  "version": "1.6.2",
+  "private": true,
+  "description": "百家小灶 · 一锅一灶，百家百味。纯静态 Web + PWA，可用 Tauri 2 / Capacitor 打包。",
+  "scripts": {
+    "dev": "python -m http.server 8765",
+    "build:web": "node scripts/build-web.mjs",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "npm run build:web && tauri build",
+    "cap:add:android": "npx cap add android",
+    "cap:sync": "npm run build:web && npx cap sync android",
+    "cap:open": "npx cap open android",
+    "cap:apk": "npm run cap:sync && cd android && gradlew assembleDebug"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2",
+    "@tauri-apps/cli": "^2.0.0"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  }
+}

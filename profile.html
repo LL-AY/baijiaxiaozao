@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我的 · 百家小灶</title>
+<meta name="description" content="百家小灶个人中心：资料编辑、我的发布、草稿、收藏、点赞、关注与通知。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#e2582b">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="app/shell.css">
+<link rel="stylesheet" href="app/pages.css">
+</head>
+<body data-shell="profile">
+
+<main class="bj-main" id="pfRoot">
+  <div class="ui-loading"><span class="ui-spinner"></span><p>正在打开灶房门…</p></div>
+</main>
+
+<!-- 编辑资料 -->
+<div class="bj-modal" id="editModal" hidden>
+  <div class="bj-modal-mask" data-close></div>
+  <div class="bj-modal-box" role="dialog" aria-modal="true">
+    <div class="bj-modal-head"><h3>编辑资料</h3><button type="button" class="bj-x" data-close>✕</button></div>
+    <div class="bj-modal-body">
+      <div class="bj-field"><label>头像 <small>上传后会裁成正方形，自动压缩</small></label>
+        <div class="avatar-edit">
+          <span class="avatar-preview" id="edAvaPreview"></span>
+          <label class="bj-btn bj-btn-ghost bj-btn-sm" for="edAvaFile">选择图片</label>
+          <input type="file" id="edAvaFile" accept="image/jpeg,image/png,image/webp" hidden>
+        </div>
+      </div>
+      <div class="ed-ai-box">
+        <div><b>AI 模型</b><span>看图识别、配菜建议用的模型，可换成自己的</span></div>
+        <button type="button" id="edAI">去配置</button>
+      </div>
+      <div class="bj-field"><label for="edNick">昵称</label><input class="bj-input" id="edNick" maxlength="12"></div>
+      <div class="bj-field"><label for="edBio">简介 <small>最多 60 字</small></label><textarea class="bj-textarea" id="edBio" maxlength="60" style="min-height:70px"></textarea></div>
+      <div class="pub-row">
+        <div class="bj-field"><label for="edTaste">口味偏好</label><select class="bj-select" id="edTaste">
+          <option>清淡</option><option>标准</option><option>重口</option><option>嗜辣</option><option>偏甜</option>
+        </select></div>
+        <div class="bj-field"><label for="edGear">常用灶具</label><input class="bj-input" id="edGear" maxlength="20" placeholder="如：一口铁锅"></div>
+      </div>
+      <div class="bj-field"><label for="edAvoid">忌口 <small>用逗号分隔</small></label><input class="bj-input" id="edAvoid" maxlength="30" placeholder="如：香菜，苦瓜"></div>
+      <div class="pub-row">
+        <div class="bj-field"><label for="edPrivLikes">点赞展示给</label><select class="bj-select" id="edPrivLikes">
+          <option value="public">所有人</option><option value="friends">仅互关好友</option><option value="private">仅自己</option>
+        </select></div>
+        <div class="bj-field"><label for="edPrivFavs">收藏展示给</label><select class="bj-select" id="edPrivFavs">
+          <option value="public">所有人</option><option value="friends">仅互关好友</option><option value="private">仅自己</option>
+        </select></div>
+      </div>
+      <p class="ck-tip">互相关注即好友；点赞默认仅好友，收藏默认仅自己，可自行调整。</p>
+      <p id="edErr" style="color:#b3372a;font-size:12.5px;min-height:16px"></p>
+      <div style="display:flex;gap:10px;justify-content:flex-end">
+        <button type="button" class="bj-btn bj-btn-ghost" data-close>取消</button>
+        <button type="button" class="bj-btn bj-btn-primary" id="edSave">保存</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 服务器地址 -->
+<div class="bj-modal" id="serverModal" hidden>
+  <div class="bj-modal-mask" data-close></div>
+  <div class="bj-modal-box" role="dialog" aria-modal="true">
+    <div class="bj-modal-head"><h3>服务器地址</h3><button type="button" class="bj-x" data-close>✕</button></div>
+    <div class="bj-modal-body">
+      <div class="bj-field"><label for="svBase">接口地址</label>
+        <input class="bj-input" id="svBase" placeholder="http://8.162.5.220:8787"></div>
+      <p id="svHint" style="font-size:12px;color:#8a6a52;line-height:1.7"></p>
+      <p id="svMsg" style="color:#b3372a;font-size:12.5px;min-height:16px"></p>
+      <p class="ck-tip">当前为云端版 v1.6.2：默认已连接云端服务器 http://8.162.5.220:8787，电脑端和手机端用同一个账号登录即可同步，一般无需修改；如连不上可点「恢复默认（云端）」。</p>
+      <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap">
+        <button type="button" class="bj-btn bj-btn-ghost" id="svReset">恢复默认（云端）</button>
+        <button type="button" class="bj-btn bj-btn-ghost" data-close>取消</button>
+        <button type="button" class="bj-btn bj-btn-primary" id="svSave">测试并保存</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AI 模型设置 -->
+<div class="bj-modal" id="aiModal" hidden>
+  <div class="bj-modal-mask" data-close></div>
+  <div class="bj-modal-box" role="dialog" aria-modal="true">
+    <div class="bj-modal-head"><h3>AI 模型设置</h3><button type="button" class="bj-x" data-close>✕</button></div>
+    <div class="bj-modal-body">
+      <p class="ai-status" id="aiNow">正在读取模型配置…</p>
+      <div class="bj-field"><label for="aiBase">API 地址</label>
+        <input class="bj-input" id="aiBase" placeholder="https://api.siliconflow.cn/v1" autocomplete="off"></div>
+      <div class="bj-field"><label for="aiModel">模型名称</label>
+        <input class="bj-input" id="aiModel" placeholder="Qwen/Qwen3-VL-32B-Instruct" autocomplete="off"></div>
+      <div class="bj-field"><label for="aiKey">API Key <small>只加密保存在服务端，不会回传到页面</small></label>
+        <input class="bj-input" id="aiKey" type="password" autocomplete="new-password" placeholder="留空表示不修改；填写后保存"></div>
+      <p class="ai-msg" id="aiMsg"></p>
+      <p class="ck-tip">不填自己的 Key 时，如果站长配置了默认模型，会直接使用默认模型；填写后只用自己的 Key 和地址。识别、配菜、菜系判断都会用这套配置。</p>
+      <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">
+        <button type="button" class="bj-btn bj-btn-ghost bj-btn-sm" id="aiClear">清除我的配置</button>
+        <button type="button" class="bj-btn bj-btn-ghost bj-btn-sm" id="aiTest">测试连接</button>
+        <button type="button" class="bj-btn bj-btn-primary bj-btn-sm" id="aiSave">保存</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="foods_images.js"></script>
+<script src="app/ui.js"></script>
+<script src="app/api.js"></script>
+<script src="app/ai-client.js"></script>
+<script src="app/auth.js"></script>
+<script src="app/localdb.js"></script>
+<script src="app/repo.js"></script>
+<script src="app/achievements.js"></script>
+<script src="app/shell.js"></script>
+<script src="app/tour.js"></script>
+<script src="app/checkin.js"></script>
+<script src="app/profile.js"></script>
+</body>
+</html>

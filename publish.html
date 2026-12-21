@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>发布教程 · 百家小灶</title>
+<meta name="description" content="发布图文或视频做饭教程，记录你的火候与翻车点，草稿自动保存。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#e2582b">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="app/shell.css">
+<link rel="stylesheet" href="app/pages.css">
+</head>
+<body data-shell="publish">
+
+<main class="pub-main" id="pubRoot">
+  <div class="ui-loading"><span class="ui-spinner"></span><p>正在准备灶台…</p></div>
+</main>
+
+<!-- 预览弹层 -->
+<div class="bj-modal" id="previewModal" hidden>
+  <div class="bj-modal-mask" data-close></div>
+  <div class="bj-modal-box" role="dialog" aria-modal="true">
+    <div class="bj-modal-head"><h3>发布前预览</h3><button type="button" class="bj-x" data-close>✕</button></div>
+    <div class="bj-modal-body" id="previewBody"></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="foods_images.js"></script>
+<script src="app/ui.js"></script>
+<script src="app/db.js"></script>
+<script src="app/api.js"></script>
+<script src="app/ai-client.js"></script>
+<script src="app/auth.js"></script>
+<script src="app/localdb.js"></script>
+<script src="app/repo.js"></script>
+<script src="app/achievements.js"></script>
+<script src="app/cuisine.js"></script>
+<script src="app/ai.js"></script>
+<script src="app/shell.js"></script>
+<script src="app/tour.js"></script>
+<script src="app/publish.js"></script>
+</body>
+</html>

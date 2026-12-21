@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>找食材 · 百家小灶</title>
+<meta name="description" content="百家小灶找食材：查性味归经、双选对比、搭配宜忌、食材库、植物知识与智能配菜，也可以拍照识别食材。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#e2582b">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="app/shell.css">
+<link rel="stylesheet" href="app/pages.css">
+</head>
+<body data-shell="explore">
+
+<main class="bj-main" id="top">
+  <div class="bj-page-head">
+    <span class="bj-eyebrow">找食材</span>
+    <h1 style="margin-top:8px">手边有什么，就先查什么</h1>
+    <p>查属性、看禁忌、找做法；也可以直接拍一张。</p>
+    <div class="kt-actions" style="margin-top:14px">
+      <a class="kt-action" href="recognize.html">📷 拍食材<small>拍照识别</small></a>
+      <a class="kt-action" href="peicai.html">🍳 智能配菜<small>多选食材配一道</small></a>
+      <a class="kt-action" href="#food-grid-section">🥬 食材库<small>134 种食材</small></a>
+    </div>
+  </div>
+
+  <section class="hero" id="search-section" style="padding:24px 0 8px">
+    <div class="hero-inner">
+      <h1 style="font-size:clamp(22px,3vw,30px)">食物查询</h1>
+      <p class="hero-sub">输入食物名称，查看性味归经、寒热偏向、营养价值与搭配宜忌。</p>
+      <div class="search-box">
+        <input id="searchInput" type="text" placeholder="输入食物名称，如：枸杞、螃蟹、山药" autocomplete="off">
+        <button id="searchBtn" class="btn-primary">搜索</button>
+      </div>
+      <div id="searchSuggest" class="search-suggest" aria-hidden="true"></div>
+      <div class="stat-row" id="statRow">
+        <span class="stat-pill yin">偏阴 <b id="cntYin">—</b> 种</span>
+        <span class="stat-pill ping">平性 <b id="cntPing">—</b> 种</span>
+        <span class="stat-pill huo">偏火 <b id="cntHuo">—</b> 种</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section compare-section" id="compare-section">
+    <div class="section-head">
+      <h2>食材双选对比</h2>
+      <p>选择两种食材，直观对比寒热属性、营养差异及各自的优缺点。</p>
+    </div>
+    <div class="compare-tool">
+      <div class="compare-side"><label for="cmpA">选择第一种食材</label><select id="cmpA" class="cmp-select"></select></div>
+      <div class="vs-badge">VS</div>
+      <div class="compare-side"><label for="cmpB">选择第二种食材</label><select id="cmpB" class="cmp-select"></select></div>
+    </div>
+    <button id="cmpBtn" class="btn-primary btn-block">开始对比</button>
+    <div id="cmpResult" class="cmp-result" aria-live="polite"></div>
+  </section>
+
+  <section class="section food-grid-section" id="food-grid-section">
+    <div class="section-head">
+      <h2>食材库</h2>
+      <p>点击卡片，查看中医属性与搭配宜忌</p>
+      <div class="filter-tabs" id="filterTabs">
+        <button class="tab active" data-cat="全部">全部</button>
+        <button class="tab" data-cat="药食同源">药食同源</button>
+        <button class="tab" data-cat="蔬菜">蔬菜</button>
+        <button class="tab" data-cat="水果">水果</button>
+        <button class="tab" data-cat="水产">水产</button>
+        <button class="tab" data-cat="肉类">肉类</button>
+        <button class="tab" data-cat="谷物豆类">谷物豆类</button>
+        <button class="tab" data-cat="蛋奶调料">蛋奶调料</button>
+      </div>
+    </div>
+    <div id="foodGrid" class="food-grid"></div>
+    <div class="grid-pager">
+      <button id="loadMoreBtn" class="btn-outline">加载更多 ↓</button>
+      <span id="gridCount" class="grid-count"></span>
+    </div>
+  </section>
+
+  <section class="section knowledge-section" id="plant-section">
+    <div class="section-head"><h2>植物知识普及</h2><p>了解食材的植物学本源与中医千年认识</p></div>
+    <div class="article-list" id="plantList"></div>
+  </section>
+
+  <section class="section knowledge-section alt" id="pairing-section">
+    <div class="section-head"><h2>食品搭配知识</h2><p>寒热平衡 · 相宜相克 · 四季调养</p></div>
+    <div class="article-list" id="pairingList"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>一锅一灶 · 百家百味 · 你家的火候，值得被看见</p>
+  <p class="small">本站内容仅供科普参考，不能替代专业医疗建议。© 2026 百家小灶</p>
+</footer>
+
+<div id="detailModal" class="modal" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-dialog" role="dialog" aria-modal="true">
+    <button class="modal-close" data-close aria-label="关闭">×</button>
+    <div id="detailBody" class="modal-body"></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="foods_images.js"></script>
+<script src="app/ui.js"></script>
+<script src="app/api.js"></script>
+<script src="app/auth.js"></script>
+<script src="app/localdb.js"></script>
+<script src="app/repo.js"></script>
+<script src="app/shell.js"></script>
+<script src="app/tour.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "appId": "com.baijia.xiaozao",
+  "appName": "百家小灶",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#faf4ea"
+  }
+}

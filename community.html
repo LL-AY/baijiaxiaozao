@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>社区 · 百家小灶</title>
+<meta name="description" content="百家小灶社区：看普通人怎么开火、怎么翻车、怎么改进。图文教程、视频教程与晒饭动态都在这里。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#e2582b">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="app/shell.css">
+<link rel="stylesheet" href="app/pages.css">
+</head>
+<body data-shell="community">
+
+<main class="bj-main" id="top">
+  <div class="bj-page-head">
+    <span class="bj-eyebrow">百家百味</span>
+    <h1 style="margin-top:8px">看别人家的灶台</h1>
+    <p>教程、视频、晒饭动态都在这里。学一道，也留下一道。</p>
+  </div>
+
+  <div class="cm2-top">
+    <div class="cm2-tabs" id="cmTabs">
+      <button type="button" class="on" data-type="all">全部</button>
+      <button type="button" data-type="image">图文教程</button>
+      <button type="button" data-type="video">视频教程</button>
+      <button type="button" data-type="post">晒饭动态</button>
+    </div>
+    <a class="bj-btn bj-btn-primary" href="publish.html">＋ 发布</a>
+  </div>
+
+  <div class="cm2-chips" id="cmTags"></div>
+  <div class="cm2-chips" id="cmCuisine" aria-label="按菜系筛选"></div>
+  <p class="cm2-search-note" id="cmSearchNote" hidden></p>
+
+  <div id="cmList" aria-live="polite"></div>
+</main>
+
+<!-- 动态评论弹层 -->
+<div class="bj-modal" id="postCommentModal" hidden>
+  <div class="bj-modal-mask" data-close></div>
+  <div class="bj-modal-box" role="dialog" aria-modal="true" aria-labelledby="pcTitle">
+    <div class="bj-modal-head">
+      <h3 id="pcTitle">评论</h3>
+      <button type="button" class="bj-x" data-close aria-label="关闭">✕</button>
+    </div>
+    <div class="bj-modal-body">
+      <div id="postComments"></div>
+      <form class="cmt-form" id="postCommentForm">
+        <input class="bj-input" id="postCommentInput" maxlength="120" placeholder="友善地说两句…" autocomplete="off">
+        <button type="submit" class="bj-btn bj-btn-primary bj-btn-sm">发送</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="foods_images.js"></script>
+<script src="app/ui.js"></script>
+<script src="app/api.js"></script>
+<script src="app/auth.js"></script>
+<script src="app/localdb.js"></script>
+<script src="app/repo.js"></script>
+<script src="app/cuisine.js"></script>
+<script src="app/shell.js"></script>
+<script src="app/tour.js"></script>
+<script src="app/community.js"></script>
+</body>
+</html>

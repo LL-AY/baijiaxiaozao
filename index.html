@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我的灶台 · 百家小灶</title>
+<meta name="description" content="百家小灶：每天给你一条做饭建议，拍食材识别属性与禁忌，做完打卡，月底生成你的饮食与体质报告。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#e2582b">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="app/shell.css">
+<link rel="stylesheet" href="app/pages.css">
+</head>
+<body data-shell="kitchen">
+
+<main class="bj-main" id="ktRoot">
+  <div class="ui-loading"><span class="ui-spinner"></span><p>正在生火…</p></div>
+</main>
+
+<div class="bj-modal" id="onboardModal" hidden>
+  <div class="bj-modal-mask"></div>
+  <div class="bj-modal-box" style="width:min(480px,100%)">
+    <div class="bj-modal-head"><h3>欢迎来到你的灶台</h3></div>
+    <div class="bj-modal-body">
+      <div style="display:flex;flex-direction:column;gap:14px;font-size:13.5px;line-height:1.75;color:#5d4a3e">
+        <div><b>1 · 今天建议</b><br>按天气和你最近的口味，直接给两道菜，不用先逛分类。</div>
+        <div><b>2 · 拍一下</b><br>在菜市场拍到食材，就能看属性、禁忌和适合你的做法。</div>
+        <div><b>3 · 打卡与月报</b><br>做完拍成品照，月底自动生成本月饮食与口味报告。</div>
+        <div><b>4 · 照着做</b><br>看到别人的做法点一下，做完打卡，作者会收到消息。</div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px">
+        <button type="button" class="bj-btn bj-btn-ghost" id="obSkip">先随便看看</button>
+        <button type="button" class="bj-btn bj-btn-primary" id="obStart">开始做饭</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="foods_images.js"></script>
+<script src="rules.js"></script>
+<script src="app/ui.js"></script>
+<script src="app/api.js"></script>
+<script src="app/ai-client.js"></script>
+<script src="app/auth.js"></script>
+<script src="app/localdb.js"></script>
+<script src="app/repo.js"></script>
+<script src="app/ai-agent.js"></script>
+<script src="app/shell.js"></script>
+<script src="app/tour.js"></script>
+<script src="app/checkin.js"></script>
+<script src="app/kitchen.js"></script>
+</body>
+</html>

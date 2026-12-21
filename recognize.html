@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拍食材 · 百家小灶</title>
+<meta name="description" content="在菜市场拿起一根山药，拍一下：识别食材，显示性味属性、不能和什么同吃，以及适合你的三种做法。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#e2582b">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="app/shell.css">
+<link rel="stylesheet" href="app/pages.css">
+</head>
+<body data-shell="explore">
+
+<main class="bj-main" id="rcRoot">
+  <div class="bj-page-head">
+    <span class="bj-eyebrow">拍食材</span>
+    <h1 style="margin-top:8px">拿起什么，就拍什么</h1>
+    <p>拍一张，看到它的性味、不能和什么同吃，还有适合你的三种做法。</p>
+  </div>
+
+  <div class="rc-wrap">
+    <div>
+      <label class="rc-cam" id="rcCam" for="rcFile">
+        <span class="hint">点这里拍照 / 从相册选<br><small>把食材放在画面中央，光线足一些更容易认出</small></span>
+      </label>
+      <input type="file" id="rcFile" accept="image/*" capture="environment" hidden>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+        <button type="button" class="bj-btn bj-btn-ghost bj-btn-sm" id="rcRetake" hidden>重拍一张</button>
+        <a class="bj-btn bj-btn-ghost bj-btn-sm" href="peicai.html">去智能配菜</a>
+        <a class="bj-btn bj-btn-ghost bj-btn-sm" href="explore.html#food-grid-section">直接查食材库</a>
+      </div>
+      <p class="rc-sub">未登录时只用本机识别，照片不上传；登录并配置模型后，会把照片发给模型服务做 AI 识别。</p>
+      <p class="rc-sub">没有实物？试试示例：
+        <button type="button" class="rc-sample" data-sample="assets/recog/samples/shanyao.jpg">山药</button>
+        <button type="button" class="rc-sample" data-sample="assets/recog/samples/fanqie.jpg">番茄</button>
+        <button type="button" class="rc-sample" data-sample="assets/recog/samples/tudou.jpg">土豆</button>
+        <button type="button" class="rc-sample" data-sample="assets/recog/samples/xianggu.jpg">香菇</button>
+      </p>
+    </div>
+
+    <div class="rc-result" id="rcResult" aria-live="polite"></div>
+  </div>
+
+  <section id="rcDetail"></section>
+</main>
+
+<script src="data.js"></script>
+<script src="foods_images.js"></script>
+<script src="dishes.js"></script>
+<script src="app/ui.js"></script>
+<script src="app/api.js"></script>
+<script src="app/ai-client.js"></script>
+<script src="app/auth.js"></script>
+<script src="app/localdb.js"></script>
+<script src="app/repo.js"></script>
+<script src="app/shell.js"></script>
+<script src="app/tour.js"></script>
+<script src="app/checkin.js"></script>
+<script src="app/recognize.js"></script>
+</body>
+</html>
